@@ -23,9 +23,9 @@ Chia sequence 01–04 cho các máy: `P1 → sequence_01`, `P2 → sequence_02` 
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: (P1 cập nhật ngay ở phút 0–15 sau khi mở task `D27-NhomABCDE-seq01` frame 0)
-- Xe chạy track: (P1 cập nhật ngay ở phút 0–15 sau khi mở task `D27-NhomABCDE-seq01` frame 0)
-- Nhân chứng đang bất đồng (nếu có): (P1 cập nhật ngay ở phút 0–15 sau khi so 3 nhân chứng LiDAR / ảnh / cuboid)
+- Xe đỗ track: `track 4` (`v_med = 0.36 m/s`, kích thước `4.35 × 1.80 × 1.46 m`, `372` điểm LiDAR trên mặt đường trong cuboid, sai lệch chiếu `cam01: 1.6 px`, `cam03: 1.3 px`, `cam05: 2.9 px`)
+- Xe chạy track: `track 8` (`v_med = 10.74 m/s`, kích thước `4.24 × 1.82 × 1.49 m`, `376` điểm LiDAR trên mặt đường trong cuboid, sai lệch chiếu `cam01: 0.3 px`, `cam03: 1.2 px`, `cam05: 0.9 px`)
+- Nhân chứng đang bất đồng (nếu có): Không có bất đồng tại frame 0 — cả `10/10` track đều khớp ba nhân chứng (`364–383` điểm LiDAR trong box, sai lệch chiếu `0.3–3.4 px` trên `cam01/cam03/cam05`, thấp hơn nhiều ngưỡng `0.5° ≈ 9 px`; bước nhảy lệch calibration của `cam03` chỉ xuất hiện về sau từ frame 8)
 
 ## Cá nhân
 
