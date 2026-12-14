@@ -1,0 +1,11 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,8,4,cam03,P1,"calib_step, so xe đỗ 4 với xe chạy 8","Cả hai hình chiếu lệch trái. Sai lệch tâm của track 4 và 8 lần lượt 18,97 và 18,30 px."
+sequence_01,8,8,cam01,P1,"Đối chiếu cùng thời điểm với cam03 và lấy mốc cho track 3","Track 8 lệch 2,88 px, track 4 lệch 3,86 px. Hình chiếu track 3 còn bám biên xe."
+sequence_01,10,3,cam01,P1,"size_drift, so với cam01 frame 8","Đường chiếu vượt biên xe. Hộp dài 5,44 m so với 4,35 m ban đầu, trong khi cụm điểm vẫn dài khoảng 4,35 m."
+sequence_03,0,7,cam05,P3,"moving_only đầu đoạn f0–9: so xe chạy track 7 với xe đỗ 1, 3, 5, 6","Track 7 tím lệch phải khỏi xe xanh (18,36 px) và xe chạy góc trái cũng lệch phải (track 10: 58,33 px), trong khi xe đỗ track 1, 3, 5, 6 đều ôm khít thân xe (0,84–3,86 px) -> xác nhận lỗi đồng bộ SNS/PRC"
+sequence_03,8,8,cam05,P3,"moving_only cuối đoạn f0–9: kiểm tra track 8 và xe đỗ 5, 6","Track 8 xanh lá nhạt lệch phải mạnh khỏi xe xanh sát mép trái đè sang xe tím cạnh bên (33,20 px), còn xe đỗ track 5 (2,20 px) và track 6 (1,83 px) vẫn khớp khít"
+sequence_03,0,7,cam01,P3,"Đối chứng chéo cam01 cùng frame 0 với cam05","Trên cam01 cả xe chạy track 7 (1,78 px) lẫn các xe đỗ và chạy khác đều ôm khít thân xe -> khoanh vùng lỗi đồng bộ chỉ xảy ra ở cam05"
+sequence_03,5,2,cam01,P3,"yaw_flip mốc trước f5: kiểm tra hướng mũi track 2 trước khi lật","Trong cảnh 3D CVAT, mũi đỏ hướng đầu xe của track 2 chỉ về phía top-right (-180°), khung chiếu cam01 ôm khít xe đỗ màu cam"
+sequence_03,6,2,cam01,P3,"yaw_flip tại f6: đối chiếu hướng mũi track 2 với f5","Mũi đỏ của track 2 lật ngược 180° sang hướng bottom-left (0°) so với f5 dù xe đứng yên (mesh xe tổng hợp đối xứng nên lộ rõ trên mũi 3D) -> xác nhận cờ yaw_flip LBL"
+sequence_03,11,4,cam01,P3,"implied_speed mốc trước f11: xác định vị trí track 4 và track 6","Trên cam01 track 4 (đỏ cam, x=23,03 m) gắn vào xe đỗ gần hơn, track 6 (xanh lá, x=31,54 m) gắn vào xe đỗ xa hơn phía sau"
+sequence_03,12,6,cam01,P3,"implied_speed tại f12: kiểm tra bước nhảy 84 m/s giữa track 4 và 6","Track 6 nhảy sang xe đỗ gần (x=23,09 m) còn track 4 nhảy sang xe đỗ xa (x=31,48 m) -> xác nhận tráo ID cặp 4–6 (LBL), không phải box ma"
