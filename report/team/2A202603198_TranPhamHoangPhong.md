@@ -1,0 +1,35 @@
+# Báo cáo cá nhân — Trần Phạm Hoàng Phong (2A202603198)
+
+## 1. Thông tin thành viên
+
+- Họ tên: Trần Phạm Hoàng Phong
+- MSSV: 2A202603198
+- Email: phonghoang30082004@gmail.com
+- Bí danh & vai trò trong nhóm: P3 · Trưởng nhật ký (sở hữu duy nhất `ket-qua/audit_log.csv`, giữ quỹ 30 lượt mở ảnh)
+- Nhánh Git phụ trách: `feat/p3-phong-audit-log`
+- Sequence CVAT phụ trách trên máy: `sequence_03` (`http://localhost:8080/tasks/6/jobs/6`, task `D27-NHOMABCDE-seq03`)
+
+## 2. Phần việc phụ trách và đóng góp cụ thể
+
+- **Ngưỡng đã đề xuất và con số làm căn cứ:** Trên phân bố toàn bộ `41` track (`767` bước chuyển frame, `808` hộp) của `sequence_01..04`, nhóm giữ `calib_deg: 0.5` (`~8,73 px` tại `fx = 1000 px`) và chốt các ngưỡng tách sạch đuôi phân bố ở `sequence_03`: `moving_px: 6.0` kết hợp `calib_min_frames: 3` (trên `sequence_02` sạch, hiệu `moving - static` tối đa chỉ đạt `4,48 px` tại `cam03` frame 1 và `4,32 px` tại `cam05` frame 1 nên bị loại hoàn toàn; trong khi lỗi đồng bộ `sequence_03 cam05` frame 0–9 đạt `6,28–13,79 px`, trung vị `9,67 px`), `yaw_jump_deg: 120` (`40/41` track có bước nhảy góc `0,0°`, riêng `seq03 track 2` lật ngược `180,0°` tại frame 6 và quay lại ở frame 10), và `v_max_car_ms: 35` (`765/767` bước bình thường đạt `≤ 14,07 m/s`, hai bước tráo ID của `seq03 track 4` và `track 6` giữa frame 11→12 đạt `84,46` và `84,44 m/s`).
+- **Một cờ đã xem trên CVAT (`sequence_03`, Job 6 trên CVAT `v2.84.0`):** Đã kiểm tra đủ `4/4` cờ của `sequence_03` qua `7` lượt mở ảnh ghi trong `ket-qua/audit_log.csv` — toàn bộ `4/4` là **cờ đúng**:
+  - `moving_only` (`cam05` frame 0–9): Ở frame 0 `cam05`, `track 7` tím lệch phải khỏi xe xanh (`18,36 px`) và `track 10` lệch mạnh (`58,33 px`), đến frame 8 `track 8` lệch phải mạnh đè sang xe tím cạnh bên (`33,20 px`), trong khi các xe đỗ (`track 1, 3, 5, 6`) đều ôm khít (`0,84–3,86 px`). Đối chứng `cam01` frame 0 thấy cả xe chạy (`track 7: 1,78 px`) lẫn xe đỗ đều khớp → xác nhận lỗi **đồng bộ thời gian (`SNS`/`PRC`) riêng `cam05`**.
+  - `yaw_flip` (`track 2` frame 6–9): Trên khung cảnh 3D CVAT, mũi đỏ hướng đầu xe của `track 2` (xe đỗ màu cam) ở frame 5 chỉ hướng `top-right` (`-180°`), sang frame 6 lật ngược `180°` sang `bottom-left` (`0°`) dù xe đứng yên → xác nhận **cờ đúng (`LBL`)**.
+  - `implied_speed` (`track 4` & `track 6` frame 11→12, `84 m/s`): Trên `cam01` tại frame 11, `track 4` gắn vào xe đỗ gần (`x=23,03 m`) và `track 6` ở xe đỗ xa (`x=31,54 m`); sang frame 12 hai ID đổi chỗ cho nhau (`track 6` sang xe gần, `track 4` sang xe xa) → xác nhận **tráo ID (`LBL`)**.
+- **Một lần đổi ý khi thấy số liệu mới:** Ban đầu khi chỉ nhìn `track_health_03.csv`, độ lệch trung vị gộp cả 3 camera của các xe chạy trong `sequence_03` khá nhỏ (`track 7: 2,3 px`, `track 8: 3,0 px`, `track 9: 1,9 px`, `track 10: 6,6 px`), dễ tưởng `sequence_03` không có lỗi đồng bộ nặng. Khi tách theo từng camera và từng frame, thấy rõ chỉ `cam05` bị lệch đồng bộ trong khi `cam01` và `cam03` đều khớp (`~1,7–2,2 px`), đồng thời hiệu ứng phối cảnh `1/Z` làm `track 8` tăng vọt từ `9,59 px` (frame 0) lên `33,20 px` (frame 8) và `118,51 px` (frame 15) còn `track 7` giảm từ `18,36 px` xuống `4,18 px` khi đi xa dần. Ngoài ra ở `track 2`, nếu chỉ nhìn riêng frame 6 rất dễ nhầm không bị lật vì mesh xe đối xứng và hướng `0°` trùng hướng một số xe đỗ khác (`track 4, 6`), phải đối chiếu thêm frame 5 (`-180°`) mới thấy cú lật `180°`.
+- **Dấu hiệu tin nhất để phân biệt calibration và đồng bộ:** So sánh trực tiếp độ lệch tâm chiếu trung vị giữa **nhóm xe đỗ** (`speed_ms ≤ 1,5 m/s`) và **nhóm xe chạy** (`speed_ms > 1,5 m/s`) trên cùng một camera ở cùng thời điểm. Với **lỗi calibration (`SNS`)**, cả xe đỗ lẫn xe chạy lệch gần bằng nhau từ một frame trở đi (như `seq01 cam03` frame 8–19: xe đỗ `18,71 px` vs xe chạy `20,53 px`). Với **lỗi đồng bộ thời gian (`SNS`/`PRC`)**, xe đỗ giữ nguyên mức khớp nền (`seq03 cam05` frame 0–9: xe đỗ `1,93 px`), chỉ xe chạy lệch mạnh (`12,48 px`, chênh từng frame `6,28–13,79 px`) và độ lệch tỷ lệ với vận tốc `v` cũng như nghịch đảo khoảng cách tới camera.
+
+## 3. Bằng chứng & Ghi chú phối hợp nhóm
+
+- `ket-qua/audit_log.csv`: Hiện có **`10/30` lượt** hợp lệ (`sequence_01`: `3` lượt từ `P1`; `sequence_03`: `7` lượt từ `P3`; mỗi cặp `(seq, track_id)` tối đa `2/3` lượt, mỗi sequence tối đa `7/10` lượt; còn dư **`20` lượt**).
+- `docs/huong-dan/P3_Phong.md`: Ghi rõ bảng bàn giao `checked=yes, correct=yes` cho `4/4` cờ của `sequence_03` và danh sách đầu việc còn chờ từ các nhánh chưa push (`P2`, `P4`, `P5`).
+- **Cách kiểm lại gợi ý công cụ/AI theo `RULES.md`:** Đối chiếu các số đo `px`/tọa độ/`yaw` từ `labels.json` & `fusion_checks_l2.py` trực tiếp với ảnh chiếu cuboid & khung 3D trên CVAT local `http://localhost:8080/tasks/6/jobs/6` (Phong kiểm lại trực tiếp bằng mắt trên 6 góc nhìn đã đánh dấu trước khi chốt nộp cuối), và kiểm tra cấu trúc bằng `labkit`.
+
+## 4. Exit ticket (3 câu)
+
+1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
+   - **Trả lời:** Nhiều khả năng là **lỗi đồng bộ thời gian (time-sync)** giữa khung ảnh camera và dữ liệu LiDAR/cuboid. Vì xe đỗ có vận tốc gần bằng `0` nên độ lệch thời gian `Δt` hầu như không làm thay đổi vị trí chiếu; ngược lại, xe đang chạy đã di chuyển thêm đoạn `v · Δt` nên hộp chiếu trượt khỏi thân xe trên ảnh (lệch mạnh hơn khi xe chạy nhanh hoặc ở gần camera). Nếu là lỗi calibration (ngoại/nội tham số) thì cả xe đỗ và xe chạy phải bị lệch cùng một khoảng như nhau. **Mã nguyên nhân gốc:** **`SNS`** hoặc **`PRC`** (theo `RUBRIC.md`, lỗi đồng bộ chấp nhận `SNS` cho lệch timestamp cảm biến và `PRC` cho lỗi quy trình ghép frame).
+2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
+   - **Trả lời:** `sequence_05` là **tập kiểm tra độc lập (hold-out)** dùng để đánh giá khả năng tổng quát hóa của bộ ngưỡng và luật kiểm định đã xây dựng từ `sequence_01..04`. Nếu sửa lại ngưỡng sau khi đã xem kết quả `sequence_05` sẽ gây **rò rỉ dữ liệu / quá khớp (overfitting)** vào tập kiểm tra, làm sai lệch đánh giá precision và tỷ lệ cờ giả thực tế. Gắn tag `lock-d27` tại phút 80 để cố định cấu hình trước khi chạy đúng một lần trên `sequence_05`.
+3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
+   - **Trả lời:** Với nhịp `0,1 s/frame` (`10 Hz`), tốc độ `80 m/s` tương ứng tâm cuboid nhảy khoảng `8 m` chỉ trong 1 frame. **Hai nguyên nhân có thể:** (a) **Tráo/nhảy ID (`ID switch`, mã `LBL`)** — `track_id` của xe con nhảy sang gán nhầm cho một xe thật khác ở gần đó (tương tự `track 4` và `track 6` ở `sequence_03` frame 11→12 nhảy `8,45 m`, tức `84,4–84,5 m/s`); hoặc (b) **Lỗi đặt sai vị trí hộp / box ma (`bad box` hoặc `ghost`, mã `LBL`/`MDL`)** — hộp 3D ở frame sau bị đặt sai vào khoảng trống không có xe thật. **Một lượt mở ảnh để phân biệt:** Mở đúng ảnh camera nhìn thấy khu vực đó tại frame xảy ra bước nhảy (`frame_to`) cho `track_id` bị cờ: nếu cuboid chiếu lên **ôm khít một chiếc xe thật khác** trên ảnh (và khớp một cụm điểm LiDAR khác), nghi ngờ **tráo ID**; nếu cuboid chiếu vào **vùng trống không có xe thật** (và thiếu cụm điểm LiDAR), đó là **lỗi đặt hộp / box ma**.
