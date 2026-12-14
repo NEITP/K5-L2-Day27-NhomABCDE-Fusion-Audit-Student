@@ -1,1 +1,16 @@
 seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,0,0,,Release,Chỉ duyệt camera theo mẫu đối chứng trong nhật ký. Loại riêng nhãn cần sửa.
+sequence_01,cam03,8,khong,1,0,SNS,Rework,"Hiệu chỉnh từ f8 và kiểm lại sai lệch ≤ 0,5° đến f19."
+sequence_01,cam05,,chua_kiem,0,0,,Hold,Đối chiếu xe đỗ và xe chạy trên cùng frame trước khi duyệt camera.
+sequence_02,cam01,,chua_kiem,0,0,,Hold,Đối chiếu xe đỗ và xe chạy trên cùng frame trước khi duyệt camera.
+sequence_02,cam03,,chua_kiem,0,0,,Hold,Đối chiếu xe đỗ và xe chạy trên cùng frame trước khi duyệt camera.
+sequence_02,cam05,,chua_kiem,0,0,,Hold,Đối chiếu xe đỗ và xe chạy trên cùng frame trước khi duyệt camera.
+sequence_03,cam01,,khong,0,0,,Release,Chỉ duyệt camera theo mẫu đối chứng trong nhật ký. Loại riêng nhãn cần sửa.
+sequence_03,cam03,,chua_kiem,0,0,,Hold,Đối chiếu xe đỗ và xe chạy trên cùng frame trước khi duyệt camera.
+sequence_03,cam05,,co,1,0,SNS,Rework,Kiểm timestamp f0–9 và xác minh chênh xe chạy trừ xe đỗ ≤ 6 px sau sửa.
+sequence_04,cam01,,chua_kiem,0,0,,Hold,Đối chiếu xe đỗ và xe chạy trên cùng frame trước khi duyệt camera.
+sequence_04,cam03,,chua_kiem,0,0,,Hold,Đối chiếu xe đỗ và xe chạy trên cùng frame trước khi duyệt camera.
+sequence_04,cam05,,chua_kiem,0,0,,Hold,Đối chiếu xe đỗ và xe chạy trên cùng frame trước khi duyệt camera.
+sequence_05,cam01,12,chua_kiem,0,0,,Hold,"So xe đỗ và xe chạy hai phía mốc f12 để xác minh 0,75° trước khi sửa."
+sequence_05,cam03,,chua_kiem,0,0,,Hold,Đối chiếu xe đỗ và xe chạy trên cùng frame trước khi duyệt camera.
+sequence_05,cam05,,chua_kiem,0,0,,Hold,Đối chiếu xe đỗ và xe chạy trên cùng frame trước khi duyệt camera.

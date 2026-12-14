@@ -1,0 +1,12 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hàng đợi kiểm ảnh</title><style>
+body{font:17px/1.5 system-ui;color:#163047;margin:5vw auto;max-width:1060px;padding:1rem}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px;border-bottom:1px solid #ced9df}
+th{background:#163047;color:white}.pending{background:#fff2cf}div{overflow:auto}
+label{display:block;margin:20px 0;color:#086659;font-weight:bold}
+body:has(input:checked) .done{display:none}input{accent-color:#086659}
+</style><h1>Hàng đợi kiểm ảnh CVAT</h1><p>Còn 20/30 lượt toàn nhóm. Có 2/8 cờ chưa xem.</p><label><input type="checkbox" checked> Chỉ hiện cờ chưa xem</label>
+<div><table><thead><tr><th>Seq</th><th>Luật</th><th>Đối tượng</th><th>Frame</th>
+<th>Số đo</th><th>Kết quả</th><th>Còn lượt</th></tr></thead><tbody><tr class='pending'><td>04</td><td>size_plausible</td><td>Track 5</td><td>0–19</td><td>l=9.50 w=1.77 h=1.50</td><td>Chờ xem</td><td>3</td></tr><tr class='pending'><td>04</td><td>no_support</td><td>Track 90</td><td>4–11</td><td>&lt; 10 pts</td><td>Chờ xem</td><td>3</td></tr><tr class='done'><td>01</td><td>calib_step</td><td>cam03</td><td>8–19</td><td>1.10 deg</td><td>Đúng</td><td>≤ 3</td></tr><tr class='done'><td>01</td><td>size_drift</td><td>Track 3</td><td>10–19</td><td>25% vs first frames</td><td>Đúng</td><td>2</td></tr><tr class='done'><td>03</td><td>moving_only</td><td>cam05</td><td>0–9</td><td>moving-static 9.7 px</td><td>Đúng</td><td>≤ 3</td></tr><tr class='done'><td>03</td><td>yaw_flip</td><td>Track 2</td><td>6–9</td><td>heading jump &gt; threshold</td><td>Đúng</td><td>1</td></tr><tr class='done'><td>03</td><td>implied_speed</td><td>Track 4</td><td>11–12</td><td>84 m/s</td><td>Đúng</td><td>2</td></tr><tr class='done'><td>03</td><td>implied_speed</td><td>Track 6</td><td>11–12</td><td>84 m/s</td><td>Đúng</td><td>2</td></tr></tbody></table></div><p>Quỹ dùng chung. Với cờ camera, kiểm lại hạn mức của track trước khi mở ảnh.
+Sau mỗi lượt, cập nhật nhật ký và CSV cờ rồi tạo lại bảng.</p></html>
