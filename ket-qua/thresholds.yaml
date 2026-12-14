@@ -1,12 +1,13 @@
-# Day 27 · ngưỡng của nhóm NhomABCDE. Mỗi dòng một lý do lấy từ phân bố track_health_01..04.csv.
-calib_deg: 0.5          # tiêu chí lô, không đổi
-calib_min_frames: 3     # lý do: seq02 sạch tối đa 1 frame nhiễu đơn lẻ (gap 4.5 px ở f1), lỗi thật kéo dài 12 frame (seq01 cam03 f8-19) và 10 frame (seq03 cam05 f0-9)
-moving_px: 6.0          # lý do: seq02 sạch có chênh lệch xe chạy-đỗ tối đa 4.5 px (trung vị 0.4-1.5 px), còn lỗi đồng bộ seq03 cam05 f0-9 lệch 6.3-13.8 px (trung vị 9.7 px)
-moving_speed_ms: 1.5    # lý do: 25/41 track đỗ có speed_ms 0.00-0.75 m/s, 16/41 track chạy 6.77-13.36 m/s; đặt 1.5 tách gọn hai cụm và tránh nhiễu xe đỗ
-size_cv: 0.05           # lý do: 40/41 track có size_cv <= 0.021 (38 track 0.000, 2 track tráo ID seq03 0.021, trôi <= 4.4%), chỉ seq01 track 3 đạt 0.111 (trôi dài +25%)
-yaw_jump_deg: 120       # lý do: 40/41 track có max_yaw_jump_deg = 0.0°, chỉ seq03 track 2 lật ngược đầu 180.0° tại f6-9; đặt 120° tránh bắt nhầm xe cua gấp
-v_max_car_ms: 35        # lý do: 765/767 bước frame có tốc độ <= 14.1 m/s, chỉ 2 bước tráo ID seq03 track 4 & 6 (f11-12) nhảy 84.4-84.5 m/s; đặt 35 m/s bắt cả tráo ID gần trên hold-out
-no_support_frames: 3    # lý do: 40/41 track có >= 336 điểm LiDAR ở mọi frame (0 frame < 10 điểm), chỉ box ma seq04 track 90 có 0 điểm liên tiếp 8 frame (f4-11); đặt 3 lọc khuất thoáng 1-2 frame
+# Day 27 · NhomABCDE · sequence_01 đến sequence_04
+# track_health cung cấp thống kê theo track. Kiểm tra theo frame dùng cùng phép chiếu, thời gian và bộ lọc điểm của fusion_checks_l2.py.
+calib_deg: 0.5          # Tiêu chí lô cố định, tương đương 8,73 px khi fx = 1000 px.
+calib_min_frames: 3     # lý do: seq02 chỉ vượt 4 px ở f1 trên cam03 và cam05. Ba frame loại đỉnh đơn lẻ, vẫn giữ chuỗi 12 frame ở seq01 và 10 frame ở seq03.
+moving_px: 6.0          # lý do: chênh trung vị xe chạy trừ xe đỗ theo frame tối đa 4,48 px ở seq02. Seq03 cam05 f0–9 đạt 6,28–13,79 px, trung vị 9,67 px.
+moving_speed_ms: 1.5    # lý do: speed_ms của 25/41 track nằm trong 0–0,75 m/s, 16 track còn lại đạt 6,77–13,36 m/s. Mốc 1,5 tách hai cụm.
+size_cv: 0.05           # lý do: 40/41 track có CV ≤ 0,021 và đổi kích thước ≤ 4,36%. Riêng seq01 track 3 có CV 0,1111 và dài thêm 25%, vượt mức 2 × 0,05 = 10% của luật.
+yaw_jump_deg: 120       # lý do: 40/41 track có bước yaw lớn nhất 0°. Seq03 track 2 nhảy 180° ở f6 và f10. Mốc 120° tách các lần đảo hướng này.
+v_max_car_ms: 35        # lý do: 765/767 bước ≤ 14,07 m/s. Hai bước của seq03 track 4 và 6 ở f11→12 đạt 84,44 và 84,46 m/s. Mốc 35 nằm giữa hai cụm.
+no_support_frames: 3    # lý do: 800/808 hộp có ít nhất 336 điểm sau lọc. Seq04 track 90 có 0 điểm suốt 8 frame f4–11. Ba frame bỏ qua đoạn thiếu điểm 1–2 frame.
 min_points: 10
 match_gate_px: 120
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}

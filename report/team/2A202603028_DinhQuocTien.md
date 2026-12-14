@@ -1,30 +1,56 @@
-# Báo cáo cá nhân — Đinh Quốc Tiến (Lead) (2A202603028)
+# Day 27 · Đinh Quốc Tiến · 2A202603028
 
 ## 1. Thông tin thành viên
 
-- Họ tên: Đinh Quốc Tiến (Lead)
-- MSSV: 2A202603028
-- Email: 101045359+NEITP@users.noreply.github.com
-- Bí danh & vai trò trong nhóm: P1 · Trưởng guideline & Lead (chốt `thresholds.yaml`, tích hợp `main`, tag `lock-d27` & nộp cuối)
-- Nhánh Git phụ trách: `feat/p1-tien-guideline-lead`
-- Sequence CVAT phụ trách trên máy: `sequence_01`
+- **Họ tên** Đinh Quốc Tiến · **MSSV** 2A202603028
+- **Email** 101045359+NEITP@users.noreply.github.com
+- **Vai trò** P1, trưởng nhóm phụ trách ngưỡng kiểm tra và đối chiếu `sequence_01` trên CVAT.
+- **Nhánh Git** `feat/p1-tien-guideline-lead`
 
-## 2. Phần việc phụ trách và đóng góp cụ thể
+## 2. Kết quả phụ trách
 
-- **Ngưỡng đã đề xuất và con số làm căn cứ (`ket-qua/thresholds.yaml`):** Giữ nguyên `calib_deg: 0.5` theo tiêu chí lô và chốt đủ 6+1 ngưỡng dựa trên phân bố tất cả `41` track (`767` bước chuyển frame) trên `sequence_01..04`: `calib_min_frames: 3` (lọc nhiễu đơn lẻ 1 frame của `seq02`, bắt gọn lỗi kéo dài `12` frame `seq01 cam03` và `10` frame `seq03 cam05`), `moving_px: 6.0` (trên ngưỡng nhiễu cực đại `4.5 px` của `seq02` sạch, dưới xa biên độ lỗi đồng bộ `6.3–13.8 px`, trung vị `9.7 px` của `seq03 cam05 f0–9`), `moving_speed_ms: 1.5` (tách cụm `25` track đỗ `0.00–0.75 m/s` và `16` track chạy `6.77–13.36 m/s`), `size_cv: 0.05` (`40/41` track `≤ 0.021`, chỉ `seq01 track 3` đạt `0.111`, trôi dài `+25%`), `yaw_jump_deg: 120` (`40/41` track `0.0°`, chỉ `seq03 track 2` lật `180.0°`), `v_max_car_ms: 35` (`765/767` bước `≤ 14.1 m/s`, `2` bước tráo ID nhảy `84.4–84.5 m/s`), `no_support_frames: 3` (`40/41` track `≥ 336` điểm LiDAR mỗi frame, chỉ `seq04 track 90` đạt `0` điểm suốt `8` frame).
-- **Một cờ đã kiểm tra và đối chiếu (`sequence_01`):** Cờ `calib_step` trên `sequence_01 / cam03 / frame 8–19` (độ lệch trung vị `1.10° > 0.5°`) — **đúng lỗi calibration (`SNS`)**, vì từ `frame 0–7` cả xe đỗ (`1.8 px`) lẫn xe chạy (`3.1 px`) đều khớp tốt, nhưng từ `frame 8–19` cả hai nhóm đồng loạt nhảy lệch tương đương nhau (xe đỗ `18.7 px`, xe chạy `20.5 px`). Ngoài ra trên `sequence_01` còn cờ `size_drift` tại `track 3 / frame 10–19` (`l` phình `+25%`, `size_cv = 0.111`, đúng lỗi nhãn `LBL`). *(Lưu ý: đã kiểm định lượng từ LiDAR/projection trên `data/sequence_01`; khi bật CVAT ≥ v2.84.0 mở job `D27-NhomABCDE-seq01` tại `frame 8` và `frame 10` để xác nhận trực quan và gửi P3 ghi `audit_log.csv`.)*
-- **Một lần đổi ý khi thấy số liệu mới:** Ban đầu dự định giữ mặc định `v_max_car_ms: 50` và thử hạ `moving_px` xuống `4.0 px` cho nhạy hơn; sau khi đọc phân bố cả 4 sequence đã đổi ý hai điểm: (1) siết `v_max_car_ms` từ `50` xuống **`35 m/s`** (`126 km/h`) vì `765/767` bước thực tế chỉ `≤ 14.1 m/s` — giảm ngưỡng vẫn dư an toàn `2.5×` nhưng bắt được thêm tình huống tráo ID giữa hai xe đỗ cách nhau `4–5 m` (`40–50 m/s`) trên hold-out `sequence_05`; (2) không hạ `moving_px` dưới `6.0 px` vì `sequence_02` sạch có nhiễu đơn lẻ `4.5 px` (`cam03 f1`) và `4.3 px` (`cam05 f1`), giữ `moving_px: 6.0` kết hợp `calib_min_frames: 3` đảm bảo `0` cờ giả trên chuỗi sạch.
-- **Dấu hiệu tin nhất để phân biệt calibration và đồng bộ:** So sánh trực tiếp sai lệch chiếu trung vị giữa **nhóm xe đỗ** và **nhóm xe chạy** trên cùng một camera: lỗi **calibration (`SNS`)** làm cả xe đỗ lẫn xe chạy lệch cùng biên độ và giữ bước nhảy từ một frame trở đi (ví dụ `seq01 cam03 f8–19`: xe đỗ `18.7 px` ≈ xe chạy `20.5 px`), trong khi lỗi **đồng bộ thời gian (`SNS`/`PRC`)** giữ xe đỗ khớp ảnh và chỉ làm xe chạy lệch mạnh theo tốc độ (ví dụ `seq03 cam05 f0–9`: xe đỗ `1.9 px`, xe chạy `12.5 px`, chênh `moving - static` trung vị `9.7 px`).
+### Chọn ngưỡng từ bốn sequence luyện tập
+
+Trong 41 track, 40 track có hệ số biến thiên kích thước tối đa 0,021. Riêng track 3 của sequence 01 đạt 0,1111. Tôi chọn `size_cv = 0,05`. Luật `size_drift` so từng chiều với trung vị ba frame đầu và báo khi thay đổi vượt 2 × 0,05 = 10%. Mức này cao hơn biến động lớn nhất của 40 track còn lại (4,36%) và vẫn bắt được mức tăng 25% của track 3.
+
+### Hai cờ của sequence 01
+
+Đối chiếu trên CVAT 2.85 với hỗ trợ của Codex. Số px dưới đây do script đo giữa tâm hộp chiếu và tâm phát hiện 2D gần nhất. Frame 0 dùng để làm quen. Ba lượt kiểm tra tiếp theo gồm cam03 và cam01 tại frame 8, rồi cam01 tại frame 10.
+
+| Cờ và phạm vi | Bằng chứng tại lượt xem | Kết luận |
+| --- | --- | --- |
+| `calib_step` · cam03 · frame 8–19 | Ở frame 8, đường chiếu dịch sang trái trên cả xe đỗ 4 và xe chạy 8. Sai lệch lần lượt là 18,97 và 18,30 px. Cùng frame trên cam01, hai xe chỉ lệch 3,86 và 2,88 px. | Cờ đúng, nghi lỗi ngoại tham số (SNS). Trung vị góc lệch của đoạn là 1,10°, vượt 0,5°. Kiểm lại riêng cam03 từ frame 8. |
+| `size_drift` · track 3 · frame 10–19 | Trên cam01, đường chiếu vừa xe ở frame 8 nhưng vượt biên xe ở frame 10. Từ frame 9 sang 10, chiều dài nhãn tăng từ 4,35 lên 5,44 m trong khi cụm điểm theo trục dài vẫn trải khoảng 4,35 m. | Cờ đúng, lỗi kích thước nhãn (LBL). Kiểm lại chiều dài track 3 từ frame 10, giữ nguyên các track khác. |
+
+### Một lần đổi ý
+
+Ban đầu tôi định hạ `moving_px` xuống 4 px. Khi thử với một frame, sequence 02 sinh hai cờ ở frame 1 trên cam03 và cam05 (4,48 và 4,32 px). Yêu cầu ba frame liên tiếp đã loại cả hai. Tôi giữ 6 px và ba frame vì tại cam05 của sequence 03, cả 10 frame đầu đều vượt 6 px. Sequence 02 không có cờ với bộ luật hiện tại. Nhóm chưa có nhãn chuẩn để kết luận sequence này hoàn toàn sạch.
+
+### Dấu hiệu phân biệt calibration và đồng bộ
+
+Chia nhóm theo tốc độ trung vị của track với mốc 1,5 m/s. Bảng ghi trung vị của các phép ghép hợp lệ trong từng nhóm trên toàn khoảng frame.
+
+| Sequence | Camera | Frame | Xe đỗ (px) | Xe chạy (px) |
+| --- | --- | --- | ---: | ---: |
+| 01 | cam03 | 0–7 | 1,37 | 2,89 |
+| 01 | cam03 | 8–19 | 18,71 | 20,53 |
+| 03 | cam05 | 0–9 | 1,93 | 12,48 |
+
+Xe đỗ là đối chứng quan trọng nhất. Ở sequence 01 cả hai nhóm lệch từ frame 8, phù hợp với lỗi calibration. Ở sequence 03 xe đỗ vẫn khớp, chỉ xe chạy lệch nhiều, gợi ý lỗi đồng bộ. Luật `moving_only` lấy hiệu hai trung vị **ở từng frame** rồi mới lấy trung vị của các hiệu, được 9,7 px trên cam05 trong frame 0–9.
 
 ## 3. Bằng chứng
 
-- Các tệp / dòng phụ trách trong `ket-qua/`: `TEAM.md`, `ket-qua/thresholds.yaml` (6 ngưỡng kèm `# lý do:`), tag `lock-d27`
+- [Ghi nhận T1](../../TEAM.md) và [các ngưỡng kèm căn cứ](../../ket-qua/thresholds.yaml).
+- Bốn bảng `track_health_01.csv` đến `track_health_04.csv` cho 41 track. Đối chiếu thêm 767 bước chuyển và 808 hộp với thời gian, kích thước và số điểm LiDAR.
+- CVAT local, task `D27-NhomABCDE-seq01` có 20 frame, 10 track và 200 cuboid. Phạm vi kiểm ảnh gồm frame 0, 8 và 10. Khoảng lỗi do script xác định trên toàn chuỗi.
 
-## 4. Exit ticket (3 câu)
+## 4. Exit ticket
 
-1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
-   - **Trả lời:** Nhiều khả năng là **lỗi đồng bộ thời gian (time-sync)** giữa ảnh camera và LiDAR/cuboid. Vì xe đỗ có vận tốc `v = 0` nên chênh lệch thời gian `Δt` không làm dịch hình chiếu, còn xe đang chạy đã đi thêm `v · Δt` khiến cuboid trượt khỏi thân xe `~10 px` (tăng theo tốc độ). Nếu là lỗi calibration thì cả xe đỗ lẫn xe chạy phải lệch cùng một khoảng như nhau. **Mã nguyên nhân gốc:** **`SNS`** hoặc **`PRC`** (theo `RUBRIC.md`, lỗi đồng bộ chấp nhận cả hai mã này).
-2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
-   - **Trả lời:** `sequence_05` là **tập kiểm tra độc lập (hold-out)** dùng để đánh giá khả năng tổng quát hóa của bộ ngưỡng/luật xây dựng từ `sequence_01..04`. Nếu chỉnh ngưỡng sau khi đã xem kết quả `sequence_05` sẽ gây **rò rỉ dữ liệu / quá khớp vào tập kiểm tra (overfitting)**, làm sai lệch đánh giá precision và tỷ lệ cờ sai thực tế. Gắn tag `lock-d27` giúp cố định ngưỡng trước khi nhận hold-out để Coach chấm khách quan trên đúng cấu hình đã cam kết.
-3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
-   - **Trả lời:** Với nhịp `0,1 s/frame`, tốc độ `80 m/s` tương đương tâm cuboid nhảy `~8 m` chỉ sau 1 frame. **Hai nguyên nhân có thể:** (a) **Tráo/nhảy ID (`ID switch`, mã `LBL`)** — `track_id` của xe con nhảy sang gán nhầm cho một xe khác ở làn/vị trí khác; hoặc (b) **Lỗi đặt hộp / box ma (`bad box` hoặc `ghost`, mã `LBL`/`MDL`)** — hộp 3D ở frame đó bị đặt sai vị trí vào khoảng trống (không gắn với xe thật) hoặc sinh hộp giả rồi frame sau quay lại vị trí cũ. **Một lượt mở ảnh để phân biệt:** Mở đúng ảnh camera tại frame xảy ra bước nhảy (`frame_to`) cho `track_id` đó (tốn 1 lượt trong quỹ 30) — nếu hộp chiếu **ôm khít một chiếc xe thật khác** (khác màu/kiểu xe/vị trí so với xe ở `frame_from`) thì là **ID switch**; nếu hộp nằm **lệch vào khoảng trống không có xe thật hoặc không có cụm điểm LiDAR** thì là **bad box / box ma**.
+1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nào và mã gì?**
+   Nghi lệch thời gian giữa camera và LiDAR (SNS). Trong khoảng lệch Δt, xe chạy dịch thêm khoảng v × Δt, xe đỗ gần như đứng yên. Nếu dấu thời gian đúng nhưng công đoạn ghép frame chọn sai ảnh, dùng PRC.
+
+2. **Vì sao khóa ngưỡng trước khi chạy sequence 05?**
+   Sequence 05 dùng để đo khả năng áp dụng các luật lên dữ liệu chưa xem. Chỉnh ngưỡng theo kết quả của nó sẽ làm sai lệch đánh giá. Tag `lock-d27` cố định cấu hình và mã để coach đối chiếu với lần chạy duy nhất.
+
+3. **Cờ `implied_speed` báo 80 m/s ở xe con. Một lượt mở ảnh phân biệt hai nguyên nhân thế nào?**
+   Với nhịp 0,1 giây, tâm hộp nhảy 8 m. Hai khả năng là tráo ID hoặc đặt sai tâm hộp. Mở camera thấy rõ vị trí mới ở frame sau bước nhảy. Nếu hộp ôm một xe khác và quỹ đạo hai ID đổi chỗ theo số liệu LiDAR, nghi tráo ID. Nếu hộp rơi vào vùng trống, thiếu cả xe trên ảnh lẫn điểm LiDAR, nghi đặt sai hộp. Nếu xe bị che khuất, giữ trạng thái chưa xác định.

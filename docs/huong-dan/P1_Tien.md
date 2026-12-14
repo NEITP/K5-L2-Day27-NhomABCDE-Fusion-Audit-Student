@@ -8,6 +8,31 @@
 - **Vai trò chính:** Trưởng guideline & Lead (chốt `thresholds.yaml`, tích hợp `main`, tag `lock-d27` & nộp cuối)
 - **Tệp độc quyền trên nhánh (chống conflict):** `TEAM.md`, `ket-qua/thresholds.yaml`, `report/team/2A202603028_DinhQuocTien.md`, `docs/huong-dan/P1_Tien.md`
 
+## Kết quả P1 trên gói luyện tập ngày 14/12/2026
+
+Task `D27-NhomABCDE-seq01` trên CVAT 2.85 có 20 frame, 3 camera mỗi frame và 200 cuboid. Codex đối chiếu các ảnh dưới đây trên giao diện CVAT local theo phân công P1. Số đo lấy từ script. Frame 0 dùng cho T1 và được miễn. Chỉ tính một lượt cho mỗi ảnh đã mở, kể cả khi xem hai xe trong cùng ảnh.
+
+### Ba lượt để P3 hợp nhất vào nhật ký
+
+| seq | frame | track_id | cam | reviewer | reason | finding |
+| --- | ---: | ---: | --- | --- | --- | --- |
+| sequence_01 | 8 | 4 | cam03 | P1 | calib_step, so xe đỗ 4 với xe chạy 8 | Cả hai hình chiếu lệch trái. Sai lệch tâm của track 4 và 8 lần lượt 18,97 và 18,30 px. |
+| sequence_01 | 8 | 8 | cam01 | P1 | Đối chiếu cùng thời điểm với cam03 và lấy mốc cho track 3 | Track 8 lệch 2,88 px, track 4 lệch 3,86 px. Hình chiếu track 3 còn bám biên xe. |
+| sequence_01 | 10 | 3 | cam01 | P1 | size_drift, so với cam01 frame 8 | Đường chiếu vượt biên xe. Hộp dài 5,44 m so với 4,35 m ban đầu, trong khi cụm điểm vẫn dài khoảng 4,35 m. |
+
+### Hai cờ để P2 cập nhật
+
+| Luật | Phạm vi | checked | correct | Đúng/đã xem trên seq01 |
+| --- | --- | --- | --- | --- |
+| calib_step | cam03, frame 8–19 | yes | yes | 1/1 |
+| size_drift | track 3, frame 10–19 | yes | yes | 1/1 |
+
+Mỗi cờ được xác nhận tại frame bắt đầu. Khoảng kéo dài lấy từ bộ kiểm tra. Có thể kiểm lại bằng cách so frame 8 trên cam03 với cam01, sau đó so track 3 trên cam01 ở frame 8 và 10. Mở lại đúng các ảnh trên không tốn thêm lượt.
+
+**Ghi chú cho check_report.md.** Trên seq02, đặt `moving_px = 4` và `calib_min_frames = 1` sinh hai cờ đơn lẻ cùng ở frame 1. Giữ 4 px và tăng lên 3 frame thì không còn cờ. Chọn 6 px và 3 frame để có khoảng cách với đỉnh 4,48 px ở seq02 mà vẫn phát hiện đủ 10 frame liên tiếp trên seq03 cam05 (thấp nhất 6,28 px). Sáu luật hiện có sinh lần lượt 2, 0, 4 và 2 cờ ở seq01–04. Cần chạy lại nếu P2 bổ sung luật nhánh B, trước khi khóa cấu hình.
+
+---
+
 > **QUY TẮC BẮT BUỘC (`RULES.md`):**
 > - **CVAT yêu cầu `v2.84.0` trở lên** để chiếu cuboid 3D lên ảnh 3 camera (`cam01`, `cam03`, `cam05`). Nếu máy đang ở bản cũ hơn (Day 25 `2.83` hoặc Day 26 `2.81`), nâng cấp bằng `bash scripts/upgrade_cvat.sh <thu-muc-cvat>` (trên Git Bash / WSL).
 > - **Quỹ mở ảnh cả nhóm:** tối đa **30 lượt**, **≤ 3 lượt/track**, **≤ 10 lượt/sequence**. Mọi lượt mở ảnh đều gửi ngay cho **P3 (Phong)** ghi vào `ket-qua/audit_log.csv` (đủ `track_id`, `reason`, `finding`).
