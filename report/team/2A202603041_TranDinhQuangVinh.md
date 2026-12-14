@@ -25,6 +25,12 @@ Với ngưỡng thử 4 px trong một frame, cả cam03 và cam05 đều báo l
 
 Ở cam03 f1, trung vị của ba xe đỗ là 1,13 px và của bốn xe chạy là 5,61 px. Riêng track 7 lệch 8,10 px. Nếu chỉ nhìn track này, cảnh báo đồng bộ có vẻ đáng tin. Hai frame kề lại đều dưới 4 px. Chỉ cần yêu cầu 3 frame liên tiếp, cả hai cảnh báo đã biến mất. Mốc 6 px trong 3 frame giữ thêm khoảng cách với nền, đồng thời vẫn bắt đủ 10 frame lỗi ở sequence 03 cam05.
 
+### Kiểm tra task CVAT 2.85.0
+
+Task 3D `D27-NHOMABCDE-seq02` trên máy P2 có 20 frame. Mỗi frame có đủ cam01, cam03 và cam05. Sau khi nạp dữ liệu, đối chiếu qua CVAT SDK cho thấy 10/10 track ID và 200/200 cuboid khớp dữ liệu nguồn theo từng frame. Cả 60/60 cặp camera và frame có ma trận nội tại và ngoại tại khớp với nhật ký hiệu chuẩn sau khi đổi chiều phép biến đổi sang LiDAR–camera.
+
+Phép kiểm này xác nhận dữ liệu đã nạp đúng. Việc đối chiếu đường chiếu với biên xe trên ảnh vẫn cần người xem. Tại f1 có thể so track 4 với 7 trên cam03 (1,13 và 8,10 px) hoặc track 6 với 8 trên cam05 (1,03 và 5,71 px), rồi đối chiếu f0 hoặc f2. Các số này là khoảng cách tâm tính từ dữ liệu số. Không ghi thêm lượt vào nhật ký khi chỉ kiểm tra thông số.
+
 ### Đối chiếu cờ với nhật ký CVAT
 
 Cấu hình khóa không sinh cờ ở 02. Nhật ký không ghi lượt xem của P2. Cờ dùng để đối chiếu là moving_only ở 03 cam05 f0–9 do P3 xác nhận. Tại f0, cùng track 7 lệch 18,36 px trên cam05 và 1,78 px trên cam01. Trên cam05, xe đỗ chỉ lệch 1,93 px còn xe chạy lệch 12,48 px trong đoạn này. Hệ số dốc đạt 2,166 px/(m/s), phù hợp với giả thuyết lệch thời gian. Ngược lại, ở 01 cam03 f8–19, xe đỗ cũng lệch 18,71 px và CUSUM chỉ ra mốc f8, nên ưu tiên kiểm ngoại chuẩn.
