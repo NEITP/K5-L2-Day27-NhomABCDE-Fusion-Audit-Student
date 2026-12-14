@@ -62,18 +62,8 @@ def main():
         out.mkdir()
         assert any("TEAM.md" in p for p in check_submission(out, "team", root=root))
         fill(root)
-        # Real starter TEAM.md filled (keeping bottom ## Cá nhân section) must PASS
-        real_team = (
-            (ROOT / "TEAM.md").read_text(encoding="utf-8")
-            .replace("- Tên nhóm (mã nhóm):", "- Tên nhóm (mã nhóm): N01")
-            .replace("- Lớp / Level:", "- Lớp / Level: L3")
-            .replace("K5-<Level>-DAY27-<TenNhom>-FusionAudit", "K5-L3-DAY27-N01-FusionAudit")
-            .replace("|   1 | ...    | ...  | ...   | P1      |", "|   1 | Nguyen Van An | 2A20260001 | a@vinuni.edu.vn | P1 |")
-            .replace("|   2 | ...    | ...  | ...   | P2      |", "|   2 | Tran Thi Binh | 2A20260002 | b@vinuni.edu.vn | P2 |")
-            .replace("|   3 | ...    | ...  | ...   | P3      |", "|   3 | Le Van Cuong | 2A20260003 | c@vinuni.edu.vn | P3 |")
-            .replace("|   4 | ...    | ...  | ...   | P4      |", "|   4 | Pham Thi Dung | 2A20260004 | d@vinuni.edu.vn | P4 |")
-            .replace(": ...", ": đã kiểm ở frame 0")
-        )
+        # Keep this fixture independent of the actual roster and its student IDs.
+        real_team = (root / "TEAM.md").read_text(encoding="utf-8") + "\n## Cá nhân\n"
         (root / "TEAM.md").write_text(real_team, encoding="utf-8")
         assert not [p for p in check_submission(out, "team", root=root) if "commit" not in p]
 

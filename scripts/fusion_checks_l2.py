@@ -159,7 +159,7 @@ def size_drift(ctx):
         ref = {k: np.median([r[k] for r in rows[:3]]) for k in ("l", "w", "h")}
         bad = [r["frame"] for r in rows if max(abs(r[k] - ref[k]) / ref[k] for k in ref) > 2 * th["size_cv"]]
         for start, end in runs(bad):
-            change = max(abs(r["l"] - ref["l"]) / ref["l"] for r in rows if start <= r["frame"] <= end)
+            change = max(abs(r[k] - ref[k]) / ref[k] for r in rows if start <= r["frame"] <= end for k in ref)
             out.append(flag(ctx, "label", "size_drift", f"{change:.0%} vs first frames", "", tid, start, end))
         flips = []
         for prev, cur in zip(rows, rows[1:]):
@@ -185,22 +185,61 @@ def implied_speed(ctx):
     return out
 
 
+def support_counts(ctx):
+    """Read each cloud once. Cache only the integer counts."""
+    if "counts" not in ctx:
+        counts = {}
+        for frame in ctx["labels"]:
+            i = frame["frame"]
+            cloud = read_pcd_xyz(ctx["dir"] / f"lidar/{i:06d}.pcd")
+            for r in frame["objects"]:
+                above = cloud[cloud[:, 2] > r["z"] - r["h"] / 2 + 0.2]
+                counts[r["track_id"], i] = points_in_box(above, r)
+        ctx["counts"] = counts
+    return ctx["counts"]
+
+
 @rule("no_support")
 def no_support(ctx):
-    """Cuboid with almost no LiDAR points inside for several consecutive frames."""
-    th, out = ctx["th"], []
-    clouds = {}
+    th, out, counts = ctx["th"], [], support_counts(ctx)
     for tid, rows in ctx["tracks"].items():
-        bad = []
-        for row in rows:
-            if row["frame"] not in clouds:
-                clouds[row["frame"]] = read_pcd_xyz(ctx["dir"] / f"lidar/{row['frame']:06d}.pcd")
-            cloud = clouds[row["frame"]]
-            above_floor = cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2]  # ignore road points
-            if points_in_box(above_floor, row) < th["min_points"]:
-                bad.append(row["frame"])
+        bad = [r["frame"] for r in rows if counts[tid, r["frame"]] < th["min_points"]]
         for start, end in runs(bad, th["no_support_frames"]):
             out.append(flag(ctx, "support", "no_support", f"< {th['min_points']} pts", "", tid, start, end))
+    return out
+
+
+@rule("points_drop")
+def points_drop(ctx):
+    """Abrupt loss between adjacent frames with a reliable starting count."""
+    counts, out = support_counts(ctx), []
+    for tid, rows in ctx["tracks"].items():
+        for a, b in zip(rows, rows[1:]):
+            i, j = a["frame"], b["frame"]
+            n, m = counts[tid, i], counts[tid, j]
+            if j == i + 1 and n >= ctx["th"]["min_points"] and (n - m) / n > ctx["th"]["drop_fraction"]:
+                out.append(flag(ctx, "support", "points_drop", f"{n} -> {m} pts", "", tid, i, j))
+    return out
+
+
+@rule("floating_box")
+def floating_box(ctx):
+    """Use the frame median as a local road estimate on this flat practice set."""
+    gaps = {}
+    for frame in ctx["labels"]:
+        objects = frame["objects"]
+        if len(objects) < 3:
+            continue
+        bottoms = [r["z"] - r["h"] / 2 for r in objects]
+        ground = np.median(bottoms)
+        for r, z in zip(objects, bottoms):
+            if z - ground > ctx["th"]["bottom_gap_m"]:
+                gaps.setdefault(r["track_id"], {})[frame["frame"]] = z - ground
+    out = []
+    for tid, values in gaps.items():
+        for i, j in runs(values, 2):
+            peak = max(values[f] for f in range(i, j + 1))
+            out.append(flag(ctx, "label", "floating_box", f"+{peak:.2f} m", "", tid, i, j))
     return out
 
 
