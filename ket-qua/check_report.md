@@ -20,6 +20,29 @@ Precision trên mẫu đã xem là 6/6. Nếu gộp cặp tráo ID thành một 
 
 Thử ngưỡng 4 px trong 1 frame tạo hai cảnh báo ngắn ở f1 trên cam03 (4,48 px) và cam05 (4,32 px). Yêu cầu 3 frame liên tiếp loại cả hai. Chọn 6 px để cách đỉnh nền 1,52 px mà vẫn giữ đoạn 6,28–13,79 px của 03. Không có cờ ở 02 với cấu hình cuối. Chưa có xác nhận ảnh để coi hai cảnh báo thử là lỗi báo sai đã kiểm.
 
+### Kiểm lại ngưỡng trên 02 và 03
+
+P5 chạy lại mã tại `lock-d27` trên 01–04 trong thư mục riêng. Cả 41 dòng sức khỏe, 8 cờ trước bước xác nhận ảnh và 14 dòng thống kê camera đều khớp hồ sơ nhóm. Bảng dưới chỉ thay hai tham số của `moving_only` trong bộ nhớ trên dữ liệu thực hành.
+
+| Mức chênh | Số frame liên tiếp tối thiểu | Sequence 02 | Sequence 03, cam05 |
+|---|---:|---|---|
+| > 4 px | 1 | cam03 và cam05 cùng báo tại f1 | f0–11 và f13 |
+| > 4 px | 3 | Không có cờ | f0–11 |
+| > 6 px | 3 | Không có cờ | f0–9 |
+
+Yêu cầu 3 frame đã đủ loại hai đỉnh ngắn ở 02. Tăng mức chênh từ 4 lên 6 px thu hẹp đoạn 03 thêm hai frame. Chưa có đối chứng ảnh để khẳng định f10–11 là báo sai.
+
+### Kiểm tra chéo ID bằng vị trí tâm hộp
+
+Tại 03, lấy khoảng cách Euclid trên mặt phẳng XY từ từng tâm ở f11 đến cả hai tâm ở f12. Khoảng cách nhỏ hơn khi ghép chéo phù hợp với [quan sát của P3](audit_log.csv#L10-L11) về hai xe đỗ đổi ID.
+
+| ID tại f11 | Giữ ID tại f12 | Ghép chéo tại f12 |
+|---|---:|---:|
+| 4 | 8,446 m (84,46 m/s) | tới ID 6 còn 0,099 m |
+| 6 | 8,444 m (84,44 m/s) | tới ID 4 còn 0,061 m |
+
+Hai tốc độ trong chú thích ngưỡng khóa được liệt kê theo thứ tự tăng dần. Bảng trên ghi rõ giá trị ứng với từng ID. Kết quả này chỉ áp dụng cho 03. CSV của 05 ghi tốc độ, thiếu tọa độ để tính khoảng cách chéo.
+
 ## Độ lệch tâm trung vị theo camera (px)
 
 Mỗi ô ghi xe đỗ / xe chạy, tách tại 1,5 m/s. Gộp các cặp ghép trong 120 px suốt f0–19. Số mẫu và hệ số có trong [bảng chi tiết](camera_summary.csv), tính lại bằng `python scripts/camera_summary.py`.
