@@ -19,6 +19,8 @@ Nhóm giữ giới hạn ngoại chuẩn 0,5°. Với đồng bộ, nhóm xét c
 
 P1 dùng 3 lượt, P3 dùng 7 lượt theo [nhật ký](../../ket-qua/audit_log.csv). Precision trên mẫu đã xem là **6/6**, với 0 cờ sai được xác nhận. Hai cờ 84 m/s ở 03 cùng phản ánh một lần tráo ID. Nhóm phát hiện 5/5 sự kiện đã đối chứng, nhưng cách chọn mẫu ưu tiên nơi có cờ nên chưa ước lượng được recall toàn lô.
 
+**Kiểm tra cặp ID 4 và 6.** Giữa f11 và f12 của 03, tổng quãng dịch chuyển của hai tâm hộp là 16,89 m nếu giữ nguyên ID và 0,16 m nếu ghép chéo. Kết quả củng cố nhận định tráo ID của P3. [Bảng kiểm chéo](../../ket-qua/check_report.md) cũng cho thấy vì sao quy tắc 3 frame loại được hai đỉnh ngắn trên 02.
+
 ### Vì sao hai camera cần hai cách sửa?
 
 | Camera và đoạn | Xe đỗ | Xe chạy | Hướng kiểm tra |

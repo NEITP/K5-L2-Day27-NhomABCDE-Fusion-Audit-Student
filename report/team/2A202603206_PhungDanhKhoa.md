@@ -11,7 +11,9 @@ Tôi tổng hợp kết quả kiểm định theo ba đơn vị. Nhóm đã dùn
 
 **Cờ đối chiếu qua nhật ký.** P1 kiểm `size_drift` ở sequence 01, cam01, track 3, f10. Hộp dài thêm 1,09 m so với 4,35 m ban đầu, trong khi cụm điểm vẫn dài khoảng 4,35 m. P1 thấy đường chiếu vượt biên xe, đủ căn cứ xác nhận lỗi nhãn LBL. Tôi chưa trực tiếp xem ảnh CVAT và chưa có lượt nào đứng tên P5.
 
-**Điều chỉnh cách diễn giải khi tổng hợp.** Đếm riêng từng dòng của sequence 05 cho hai cảnh báo tốc độ. Sau khi đối chiếu cặp ID 4 và 6 ở sequence 03, tôi giữ giả thuyết một lần tráo ID cho cả hai cảnh báo ở 05. Track 3 và 8 cùng nhảy tại f14–15 với tốc độ 95 và 91 m/s. Cần so vị trí chéo của hai ID với cụm điểm trước khi kết luận. Trạng thái là Hold.
+**Kiểm chéo phần P2.** Mã và ngưỡng từ `lock-d27` cho kết quả khớp 41 dòng sức khỏe, 8 cờ tự động và 14 dòng thống kê camera. Khi giữ 4 px và tăng từ 1 lên 3 frame, cả hai cảnh báo ở 02 đã biến mất. Vì vậy, việc loại hai đỉnh ngắn ở 02 có thể giải thích bằng điều kiện thời gian. Tác dụng riêng của việc tăng lên 6 px thể hiện ở 03 cam05, khi đoạn f0–11 thu về f0–9.
+
+**Từ hai cờ đến một sự kiện.** Với 03 f11–12, phép ghép theo ID ban đầu cho tổng quãng dịch chuyển 16,89 m. Ghép 4 sang 6 và 6 sang 4 chỉ còn 0,16 m. [Kết quả chi tiết](../../ket-qua/check_report.md) giúp phân biệt một lần tráo ID với hai lỗi đặt tâm độc lập. Với 05, hai tốc độ 95 và 91 m/s cùng xuất hiện tại f14–15 nhưng CSV thiếu vị trí tâm. Tôi giữ cả hai cờ ở mức Hold đến khi có đối chứng.
 
 **Dấu hiệu phân biệt hai lỗi.** Tôi ưu tiên xem xe đỗ trên cùng camera và cùng đoạn với xe chạy. Ở 01 cam03 f8–19, cả hai nhóm đều lệch lớn (18,71 và 20,53 px), phù hợp với lỗi ngoại chuẩn. Ở 03 cam05 f0–9, xe đỗ lệch 1,93 px còn xe chạy lệch 12,48 px. Trường hợp thứ hai cần kiểm đồng hồ và cách ghép frame.
 
