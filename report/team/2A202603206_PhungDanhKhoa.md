@@ -9,7 +9,7 @@ Tôi tổng hợp kết quả kiểm định theo ba đơn vị. Nhóm đã dùn
 
 **Đề xuất giữ ngưỡng 6 px trong 3 frame liên tiếp.** Ở sequence 02, cam03 lần lượt có chênh lệch xe chạy trừ xe đỗ là 1,36, 4,48 và 3,66 px tại f0–2. Nếu dùng 4 px trong một frame, riêng f1 sẽ bật cờ. Đoạn f0–9 của sequence 03 cam05 lại duy trì 6,28–13,79 px. Ngưỡng nhóm đã khóa tách được hai tình huống trên mẫu này. Mức thấp nhất của đoạn lỗi chỉ cao hơn ngưỡng 0,28 px nên cần theo dõi các trường hợp sát biên.
 
-**Cờ đối chiếu qua nhật ký.** P1 kiểm `size_drift` ở sequence 01, cam01, track 3, f10. Hộp dài thêm 1,09 m so với 4,35 m ban đầu, trong khi cụm điểm vẫn dài khoảng 4,35 m. P1 thấy đường chiếu vượt biên xe, đủ căn cứ xác nhận lỗi nhãn LBL. Tôi chưa trực tiếp xem ảnh CVAT và chưa có lượt nào đứng tên P5.
+**Cờ tôi đã kiểm chéo trên sequence 03, cam01.** Tôi xem lại f11 và f12 trên trang chiếu cuboid cục bộ ngoài CVAT và thấy ID 4 và 6 đổi chỗ giữa hai xe. Theo [nhật ký CVAT của P3](../../ket-qua/audit_log.csv#L10-L11), xe đỗ gần mang ID 4 ở f11 rồi chuyển sang ID 6 ở f12. Xe đỗ xa đổi theo chiều ngược lại. Tôi xác nhận hai cờ `implied_speed` cùng phản ánh một lỗi tráo ID (LBL). Đề xuất Rework từ f12, nối lại ID theo từng xe và kiểm tra tốc độ sau sửa ở mức ≤ 35 m/s. Hai ảnh đã được P3 ghi nhận nên lần xem lại này không phát sinh lượt mới.
 
 **Kiểm chéo phần P2.** Mã và ngưỡng từ `lock-d27` cho kết quả khớp 41 dòng sức khỏe, 8 cờ tự động và 14 dòng thống kê camera. Khi giữ 4 px và tăng từ 1 lên 3 frame, cả hai cảnh báo ở 02 đã biến mất. Vì vậy, việc loại hai đỉnh ngắn ở 02 có thể giải thích bằng điều kiện thời gian. Tác dụng riêng của việc tăng lên 6 px thể hiện ở 03 cam05, khi đoạn f0–11 thu về f0–9.
 
@@ -20,9 +20,9 @@ Tôi tổng hợp kết quả kiểm định theo ba đơn vị. Nhóm đã dùn
 ## Bằng chứng
 
 - [Slide 1–5](../../ket-qua/present.pdf) và [báo cáo nhóm](group_report.md) tổng hợp ngưỡng, cờ, chẩn đoán, holdout và quyết định.
-- [Nhật ký, dòng 4](../../ket-qua/audit_log.csv#L4) ghi nhận của P1. [Ba cờ giữ lại](../../ket-qua/flags_holdout.csv#L2-L4) lấy từ lần chạy đã có của nhóm.
+- [Hai cờ tốc độ](../../ket-qua/flags_03.csv#L4-L5) khớp với [quyết định sửa nhãn](../../ket-qua/decision.md) cho cặp ID 4 và 6. [Ba cờ giữ lại](../../ket-qua/flags_holdout.csv#L2-L4) lấy từ lần chạy đã có của nhóm.
 - [Hàng đợi kiểm ảnh](../../ket-qua/cvat_features.md) hỗ trợ phân bổ lượt còn lại. P3 quản lý nhật ký.
-- Codex hỗ trợ soạn thảo và kiểm số liệu. Các bước kiểm gồm đếm lại CSV, so ngưỡng với tag `lock-d27`, đối chiếu 15 dòng QC6 và chạy 5 checkpoint của labkit. Không cung cấp ảnh cảm biến cho AI.
+- Codex hỗ trợ soạn thảo, kiểm số liệu và viết mã chiếu cuboid. Tôi trực tiếp xem ảnh trên máy. Các bước kiểm gồm đếm lại CSV, so ngưỡng với tag `lock-d27`, đối chiếu 15 dòng QC6 và chạy 5 checkpoint của labkit. Không cung cấp ảnh cảm biến cho AI.
 
 ## Exit ticket
 
