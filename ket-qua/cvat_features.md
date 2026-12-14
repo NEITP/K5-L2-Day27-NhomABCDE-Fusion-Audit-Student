@@ -2,7 +2,7 @@
 
 ## 1. Hàng đợi theo quỹ kiểm ảnh (đã triển khai)
 
-Trong 8 cờ có 6 cờ P1 và P3 đã kiểm. Khi chuyển từ CSV sang CVAT, người rà soát cần biết cả cờ còn lại lẫn số lượt có thể dùng. Bảng cục bộ ghép trạng thái với nhật ký, ưu tiên cờ chưa xem và lấy hạn mức nhỏ nhất theo nhóm, sequence và track. CVAT hiển thị từng job, còn quỹ 30 lượt của lớp nằm ngoài job.
+P1 và P3 đã kiểm 6/8 cờ thực hành. Sequence 05 bổ sung 3 cờ chờ xác minh. Khi chuyển từ CSV sang CVAT, người rà soát cần biết cả cờ còn lại lẫn số lượt có thể dùng. Bảng cục bộ ghép trạng thái với nhật ký, ưu tiên cờ chưa xem và lấy hạn mức nhỏ nhất theo nhóm, sequence và track. CVAT hiển thị từng job, còn quỹ 30 lượt của lớp nằm ngoài job.
 
 ## 2. So sánh hai nhóm vận tốc
 
@@ -14,7 +14,7 @@ Trong 8 cờ có 6 cờ P1 và P3 đã kiểm. Khi chuyển từ CSV sang CVAT, 
 
 ## Chạy và trình diễn
 
-Từ gốc repo, chạy `python ket-qua/tinh-nang/review.py`, mở [review.html](tinh-nang/review.html) và bỏ chọn bộ lọc để xem toàn bộ. Bật lại để tìm track 5 và 90. Mỗi track còn tối đa 3 lượt, cùng chia quỹ 10 lượt của 04 và 20 lượt toàn nhóm.
+Từ gốc repo, chạy `python ket-qua/tinh-nang/review.py`, mở [review.html](tinh-nang/review.html) và bỏ chọn bộ lọc để xem toàn bộ. Bật lại để tìm track 5 và 90 của sequence 04 cùng 3 cờ của sequence 05. Mỗi track còn tối đa 3 lượt, cùng chia quỹ 10 lượt của 04 và 20 lượt toàn nhóm.
 
 | Sequence | Dòng cờ phải rà trong CSV | Dòng hiện khi lọc |
 |---|---:|---:|
@@ -22,6 +22,13 @@ Từ gốc repo, chạy `python ket-qua/tinh-nang/review.py`, mở [review.html]
 | 02 | 0 | 0 |
 | 03 | 4 | 0 |
 | 04 | 2 | 2 |
-| Tổng | 8 | 2 |
+| 05 | 3 | 3 |
+| Tổng | 11 | 5 |
 
-Bộ lọc ẩn 6/8 dòng đã xử lý. Đây là số dòng trên cùng đầu vào, chưa đo thời gian hoặc số click. Bảng không đồng bộ trực tiếp với CVAT. Cần tạo lại sau khi sửa CSV và kiểm quỹ track khi cờ chỉ nêu camera. Chưa khảo sát bản trả phí. Codex hỗ trợ viết mã, kiểm bằng cách đếm lại CSV và nhật ký. Công cụ không mở ảnh.
+Bật thêm **Chỉ hiện sequence 05** để xem riêng 3 dòng từ `flags_holdout.csv`. Công cụ chỉ đọc CSV đã có. Nếu chưa có tệp holdout, bảng vẫn chạy trên 01–04.
+
+1. Cam01 có bước 0,75° từ f12. Chọn track đối chứng từ danh sách trên máy P2, kiểm hạn mức với P3 rồi so f11 và f12. Ghi rõ ID thực tế cho từng lượt.
+2. Track 3 và 8 cùng nhảy từ f14 sang f15. Dùng quỹ đạo số chọn góc thấy rõ hai xe. Kiểm xem hộp bám sang xe kia hay lệch khỏi cụm điểm. Ghi riêng từng lượt theo track.
+3. Báo P3 kết quả gồm sequence, frame, track, camera, lý do, nhận định và người xem. Trạng thái hiển thị lấy từ CSV cờ khi tạo bảng. Nhật ký chỉ dùng để tính quỹ.
+
+Bộ lọc ẩn 6/11 dòng đã xử lý. Đây là số dòng trên cùng đầu vào, chưa đo thời gian hoặc số click. Bảng không đồng bộ trực tiếp với CVAT. Cần tạo lại sau khi sửa CSV và kiểm quỹ track khi cờ chỉ nêu camera. Chưa khảo sát bản trả phí. Codex hỗ trợ viết mã, kiểm bằng cách đếm lại CSV và nhật ký. Công cụ không mở ảnh.

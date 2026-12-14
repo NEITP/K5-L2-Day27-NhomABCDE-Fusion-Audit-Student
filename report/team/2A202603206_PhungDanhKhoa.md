@@ -1,26 +1,29 @@
-# Báo cáo cá nhân — Phùng Danh Khoa (2A202603206)
+# Phùng Danh Khoa · 2A202603206
 
-## 1. Thông tin thành viên
+**P5 · Điều phối và báo cáo** · NhomABCDE · K5-L2
+Email GitHub công khai dùng cho commit là `91509922+khoaph0712@users.noreply.github.com`. Nhánh phụ trách là `feat/p5-khoa-slide-report`.
 
-- Họ tên: Phùng Danh Khoa
-- MSSV: 2A202603206
-- Email: Chưa khai báo
-- Bí danh & vai trò trong nhóm: P5 · Điều phối & Báo cáo (canh giờ `timer-lab-27.html`, soát `labkit`, 5 slide `ket-qua/present.pdf`, `report/team/group_report.md`, tùy chọn +10đ bonus CVAT)
-- Nhánh Git phụ trách: `feat/p5-khoa-slide-report`
-- Sequence CVAT phụ trách trên máy: `sequence_05`
+## Đóng góp và đối chiếu số liệu
 
-## 2. Phân tích theo vai trò
+Tôi tổng hợp kết quả kiểm định theo ba đơn vị. Nhóm đã dùng 10 lượt mở ảnh để kiểm 6 cờ. Hai cờ tốc độ của track 4 và 6 tại sequence 03, f11–12 cùng mô tả một lần tráo ID. Vì thế 6 cờ đúng chỉ tương ứng 5 sự kiện. Hai cờ của sequence 04 vẫn chờ xem.
 
-Bản tổng hợp từ số liệu nhóm, cần thành viên xác nhận phần cá nhân. Các quan sát CVAT thuộc về người ghi trong nhật ký.
+**Đề xuất giữ ngưỡng 6 px trong 3 frame liên tiếp.** Ở sequence 02, cam03 lần lượt có chênh lệch xe chạy trừ xe đỗ là 1,36, 4,48 và 3,66 px tại f0–2. Nếu dùng 4 px trong một frame, riêng f1 sẽ bật cờ. Đoạn f0–9 của sequence 03 cam05 lại duy trì 6,28–13,79 px. Ngưỡng nhóm đã khóa tách được hai tình huống trên mẫu này. Mức thấp nhất của đoạn lỗi chỉ cao hơn ngưỡng 0,28 px nên cần theo dõi các trường hợp sát biên.
 
-Báo cáo nhóm tách 8 cờ khỏi 6 cờ đã xem. Hai cờ tốc độ 84 m/s là một lần tráo ID nên mẫu xác nhận có 5 sự kiện. Với 10/30 lượt đã dùng, hàng đợi còn 2 dòng trên 8 dòng thực hành. Chưa có lượt xem ảnh của P5 trong nhật ký.
+**Cờ đối chiếu qua nhật ký.** P1 kiểm `size_drift` ở sequence 01, cam01, track 3, f10. Hộp dài thêm 1,09 m so với 4,35 m ban đầu, trong khi cụm điểm vẫn dài khoảng 4,35 m. P1 thấy đường chiếu vượt biên xe, đủ căn cứ xác nhận lỗi nhãn LBL. Tôi chưa trực tiếp xem ảnh CVAT và chưa có lượt nào đứng tên P5.
 
-Khi trình bày, cần so hai nhóm xe trên đúng đoạn lỗi. Ở cam05 của 03, trung vị xe chạy toàn chuỗi là 9,59 px, trong f0–9 đạt 12,48 px. Ngưỡng 6 px áp dụng cho chênh lệch theo frame, không áp cho từng xe. Xem ket-qua/present.pdf và ket-qua/cvat_features.md.
+**Điều chỉnh cách diễn giải khi tổng hợp.** Đếm riêng từng dòng của sequence 05 cho hai cảnh báo tốc độ. Sau khi đối chiếu cặp ID 4 và 6 ở sequence 03, tôi giữ giả thuyết một lần tráo ID cho cả hai cảnh báo ở 05. Track 3 và 8 cùng nhảy tại f14–15 với tốc độ 95 và 91 m/s. Cần so vị trí chéo của hai ID với cụm điểm trước khi kết luận. Trạng thái là Hold.
 
-## 3. Exit ticket đề xuất
+**Dấu hiệu phân biệt hai lỗi.** Tôi ưu tiên xem xe đỗ trên cùng camera và cùng đoạn với xe chạy. Ở 01 cam03 f8–19, cả hai nhóm đều lệch lớn (18,71 và 20,53 px), phù hợp với lỗi ngoại chuẩn. Ở 03 cam05 f0–9, xe đỗ lệch 1,93 px còn xe chạy lệch 12,48 px. Trường hợp thứ hai cần kiểm đồng hồ và cách ghép frame.
 
-1. **Xe đỗ khớp nhưng xe chạy lệch 10 px gợi ý lỗi gì?** Xe chạy lệch riêng khiến đồng bộ là giả thuyết ưu tiên. Ghi SNS nếu cảm biến lệch thời gian hoặc PRC nếu chọn sai ảnh. 10 px chưa đủ để suy ra độ trễ khi chưa biết độ sâu.
+## Bằng chứng
 
-2. **Vì sao khóa ngưỡng trước sequence 05?** Tag lưu mốc so sánh để người khác biết chính xác cấu hình nào đã tạo kết quả 05. Dùng 05 chọn cấu hình sẽ làm mất tính độc lập của phép thử.
+- [Slide 1–5](../../ket-qua/present.pdf) và [báo cáo nhóm](group_report.md) tổng hợp ngưỡng, cờ, chẩn đoán, holdout và quyết định.
+- [Nhật ký, dòng 4](../../ket-qua/audit_log.csv#L4) ghi nhận của P1. [Ba cờ giữ lại](../../ket-qua/flags_holdout.csv#L2-L4) lấy từ lần chạy đã có của nhóm.
+- [Hàng đợi kiểm ảnh](../../ket-qua/cvat_features.md) hỗ trợ phân bổ lượt còn lại. P3 quản lý nhật ký.
+- Codex hỗ trợ soạn thảo và kiểm số liệu. Các bước kiểm gồm đếm lại CSV, so ngưỡng với tag `lock-d27`, đối chiếu 15 dòng QC6 và chạy 5 checkpoint của labkit. Không cung cấp ảnh cảm biến cho AI.
 
-3. **Phân biệt hai nguyên nhân của cờ 80 m/s bằng một lượt xem thế nào?** Hai khả năng là tráo ID và đặt sai hộp. Chọn góc nhìn rõ hai vị trí tại frame sau. So ảnh với đường đi trước đó và cụm điểm để xem ID bám sang xe khác hay tâm hộp nằm sai chỗ.
+## Exit ticket
+
+1. **Xe đỗ khớp nhưng xe chạy lệch 10 px gợi ý lỗi gì?** Ưu tiên kiểm đồng bộ Camera–LiDAR. Trong khoảng trễ, xe chạy đã đổi vị trí còn xe đỗ gần như đứng yên. Nếu đồng hồ cảm biến lệch, ghi SNS. Nếu quy trình chọn sai frame, ghi PRC. Cần kiểm timestamp trước khi chốt mã.
+2. **Vì sao khóa ngưỡng trước sequence 05?** Nếu dùng kết quả 05 để chọn lại ngưỡng, nhóm đã dùng chính tập đánh giá để tinh chỉnh luật. Tag cố định cấu hình đã chọn từ 01–04 để có thể kiểm chứng phép thử trên dữ liệu mới.
+3. **Một lượt xem để phân biệt hai nguyên nhân của cờ 80 m/s?** Từ quỹ đạo số, chọn camera thấy rõ cả hai vị trí ở frame ngay sau cú nhảy. Nếu hộp bám đúng xe khác và hai ID đổi chỗ cho nhau, ưu tiên giả thuyết tráo ID. Nếu hộp lệch khỏi thân xe và cụm điểm trong khi ID còn lại đi liên tục, nghi đặt sai tâm. Nếu bị che khuất, giữ Hold.
