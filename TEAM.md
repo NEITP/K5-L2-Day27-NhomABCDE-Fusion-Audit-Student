@@ -4,7 +4,7 @@
 
 - Tên nhóm (mã nhóm): NhomABCDE
 - Lớp / Level: K5-L2
-- Nhánh thực hiện: B (mục tiêu của nhóm)
+- Nhánh thực hiện: B và phân tích mở rộng C (CUSUM, hồi quy và recall trên mẫu đã kiểm)
 - Repo nhóm: `K5-L2-Day27-NhomABCDE-Fusion-Audit-Student` (`https://github.com/NEITP/K5-L2-Day27-NhomABCDE-Fusion-Audit-Student`)
 
 ## Thành viên

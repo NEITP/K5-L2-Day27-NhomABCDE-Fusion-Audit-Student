@@ -11,4 +11,6 @@ no_support_frames: 3    # lý do: 800/808 hộp có ít nhất 336 điểm sau l
 min_points: 10
 match_gate_px: 120
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
-rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
+bottom_gap_m: 0.30  # Đáy cao hơn trung vị cùng frame trên 30 cm trong ít nhất 2 frame.
+drop_fraction: 0.70  # Mất trên 70% điểm so với frame liền trước có ít nhất 10 điểm.
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, points_drop, floating_box]
